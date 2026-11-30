@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spatialmibench"
+version = "0.3.3"
+description = "Raw metrics for spatial multi-omics partitions and embeddings"
+readme = "README.md"
+license = "MIT AND CC-BY-4.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = ["numpy", "pandas", "scipy", "scikit-learn>=1.3"]
+
+[project.optional-dependencies]
+notebook = ["jupyterlab", "ipykernel", "anndata", "scanpy"]
+markers = ["anndata", "scanpy"]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["spatialmibench*"]
+
+[tool.setuptools.data-files]
+"share/spatialmibench" = ["README.md", "LICENSE", "evaluate_labels.ipynb"]
+"share/spatialmibench/Data" = ["Data/README.md", "Data/rna.h5ad", "Data/atac.h5ad", "Data/spatial_oec.csv.gz"]
