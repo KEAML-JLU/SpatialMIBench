@@ -21,5 +21,5 @@ test = ["pytest"]
 include = ["spatialmibench*"]
 
 [tool.setuptools.data-files]
-"share/spatialmibench" = ["README.md", "LICENSE", "evaluate_labels.ipynb"]
+"share/spatialmibench" = ["README.md", "LICENSE", "evaluate_spatial_clustering.ipynb"]
 "share/spatialmibench/Data" = ["Data/README.md", "Data/rna.h5ad", "Data/atac.h5ad", "Data/spatial_oec.csv.gz"]

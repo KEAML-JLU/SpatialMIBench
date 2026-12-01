@@ -4,7 +4,7 @@ SpatialMIBench evaluates spatial multi-omics partitions with 11 benchmark metric
 
 | I want to… | Start here |
 | --- | --- |
-| Evaluate a spatial partition from predictions and RNA measurements | [Evaluation notebook](evaluate_labels.ipynb) |
+| Evaluate a spatial partition from predictions and RNA measurements | [Evaluation notebook](evaluate_spatial_clustering.ipynb) |
 | Integrate paired modalities and predict clusters with Spatial-OEC | [Spatial-OEC tutorial](Spatial-OEC/Tutorial%20for%20Spatial-OEC.ipynb) |
 | Run Spatial-OEC from the command line | [Model installation and CLI](Spatial-OEC/README.md) |
 
@@ -14,7 +14,7 @@ Use Python 3.10 or later. From the root of the downloaded repository, install th
 
 ```bash
 python -m pip install '.[notebook]'
-jupyter lab evaluate_labels.ipynb
+jupyter lab evaluate_spatial_clustering.ipynb
 ```
 
 Choose **Run All** to score the bundled Spatial-OEC predictions for 9,193 paired RNA and ATAC spots from a postnatal day 22 (P22) mouse brain section. All tutorial inputs are available locally in [Data](Data/README.md). The result has one row per metric, with its value, preferred direction, status and observation counts. For Python scripts, install with `python -m pip install .` or use `python -m pip install '.[markers]'` for RNA marker scoring.
@@ -34,7 +34,7 @@ python -m pip install ./spatialmibench-0.3.3-py3-none-any.whl './spatial_oec-0.2
 The evaluation wheel installs the notebook and this guide under `share/spatialmibench/`. The model wheel adds its tutorial and CLI guide under `Spatial-OEC/` in that same folder. In a writable working directory, copy the installed guides and notebooks together into a new folder, then open it in JupyterLab.
 
 ```bash
-python -c "from importlib.metadata import files; from shutil import copytree; notebook = next(p for p in files('spatialmibench') if p.name == 'evaluate_labels.ipynb'); copytree(notebook.locate().parent, 'spatialmibench-tutorials')"
+python -c "from importlib.metadata import files; from shutil import copytree; notebook = next(p for p in files('spatialmibench') if p.name == 'evaluate_spatial_clustering.ipynb'); copytree(notebook.locate().parent, 'spatialmibench-tutorials')"
 python -m jupyterlab spatialmibench-tutorials
 ```
 
