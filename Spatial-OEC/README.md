@@ -23,7 +23,7 @@ If you received wheel files, install the CLI with `python -m pip install ./spati
 python -m pip install ./spatialmibench-0.3.3-py3-none-any.whl './spatial_oec-0.2.4-py3-none-any.whl[tutorial]'
 ```
 
-The installed tutorial and this guide are in `share/spatialmibench/Spatial-OEC/`. The evaluation wheel supplies the parent directory’s [guide to copying and launching the notebooks](../README.md#starting-from-wheels) and the [evaluation notebook](../evaluate_spatial_clustering.ipynb).
+The installed tutorial and this guide are in `share/spatialmibench/Spatial-OEC/`. The evaluation wheel supplies the parent directory’s [guide to copying and launching the notebooks](../README.md#starting-from-wheels) and the [evaluation notebook](../Tutorial/tutorial.ipynb).
 
 ## Prepare paired inputs
 
@@ -75,4 +75,4 @@ predictions = embedding.assign(predicted=labels["spatial_oec_cluster"])
 predictions.to_csv(run / "spatial_oec.csv.gz", index_label="cell_id")
 ```
 
-In the [evaluation notebook](../evaluate_spatial_clustering.ipynb), set `predictions_path = Path("results/p22_mouse_brain_atac/cli/spatial_oec.csv.gz")` and run all cells. The notebook reads the matching RNA counts, coordinates and reference labels from the bundled RNA file.
+In the [evaluation notebook](../Tutorial/tutorial.ipynb), set `predictions_path = Path("../results/p22_mouse_brain_atac/cli/spatial_oec.csv.gz")` and run all cells. The notebook reads the matching RNA counts, coordinates and reference labels from the bundled RNA file.
