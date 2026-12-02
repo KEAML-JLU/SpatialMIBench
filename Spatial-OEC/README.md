@@ -17,10 +17,10 @@ python -m pip install . './Spatial-OEC[tutorial]'
 python -m jupyterlab 'Spatial-OEC/Tutorial for Spatial-OEC.ipynb'
 ```
 
-If you received wheel files, install the CLI with `python -m pip install ./spatial_oec-0.2.4-py3-none-any.whl`. To run the tutorial, place both wheel files together and run the following command in that directory, substituting the filenames from your release.
+If you received wheel files, install the CLI with `python -m pip install ./spatial_oec-0.2.5-py3-none-any.whl`. To run the tutorial, place both wheel files together and run the following command in that directory, substituting the filenames from your release.
 
 ```bash
-python -m pip install ./spatialmibench-0.3.3-py3-none-any.whl './spatial_oec-0.2.4-py3-none-any.whl[tutorial]'
+python -m pip install ./spatialmibench-0.3.3-py3-none-any.whl './spatial_oec-0.2.5-py3-none-any.whl[tutorial]'
 ```
 
 The installed tutorial and this guide are in `share/spatialmibench/Spatial-OEC/`. The evaluation wheel supplies the parent directory’s [guide to copying and launching the notebooks](../README.md#starting-from-wheels) and the [evaluation notebook](../Tutorial/tutorial.ipynb).

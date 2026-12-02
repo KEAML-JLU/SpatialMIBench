@@ -28,7 +28,7 @@ From the folder containing your downloaded wheel files, choose the command for t
 python -m pip install './spatialmibench-0.3.3-py3-none-any.whl[notebook]'
 
 # Both the Spatial-OEC tutorial and the evaluation notebook
-python -m pip install ./spatialmibench-0.3.3-py3-none-any.whl './spatial_oec-0.2.4-py3-none-any.whl[tutorial]'
+python -m pip install ./spatialmibench-0.3.3-py3-none-any.whl './spatial_oec-0.2.5-py3-none-any.whl[tutorial]'
 ```
 
 The evaluation wheel installs this guide under `share/spatialmibench/` and the notebook under `share/spatialmibench/Tutorial/`. The model wheel adds its tutorial and CLI guide under `Spatial-OEC/` in that same folder. In a writable working directory, copy the installed guides and notebooks together into a new folder, then open it in JupyterLab.
