@@ -71,7 +71,7 @@ python -m pytest
 
 If any part of the project is useful for your work, please cite:
 
-SpatialMIBench contributors. (2026). *SpatialMIBench* [Computer software]. GitHub. [KEAML-JLU/SpatialMIBench](https://github.com/KEAML-JLU/SpatialMIBench)
+Gangyi Xiao, Chuyao Wang, Yonghao Liu, Wendi Wang, Shuo Liang, Ji Qi, Yongrui Huang, Kai Zhang, Jieming Li, Yuexin Li, Jingbo Guo, Yuhan Zheng, Zhi Li, Zhikang Wang, Zhiyuan Yuan, and Renchu Guan. *Benchmarking computational methods for spatial multi-omics integration*. Manuscript.
 
 ## License
 
