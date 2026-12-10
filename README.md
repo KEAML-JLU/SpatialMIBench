@@ -67,6 +67,12 @@ python -m pip install '.[test,markers]' ./Spatial-OEC
 python -m pytest
 ```
 
+## Citation
+
+If any part of the project is useful for your work, please cite:
+
+SpatialMIBench contributors. (2026). *SpatialMIBench* [Computer software]. GitHub. [KEAML-JLU/SpatialMIBench](https://github.com/KEAML-JLU/SpatialMIBench)
+
 ## License
 
 The project's original code and tutorials are released under the [MIT License](LICENSE).
