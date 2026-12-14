@@ -71,7 +71,7 @@ python -m pytest
 
 If any part of the project is useful for your work, please cite:
 
-Xiao, G., Wang, C., Liu, Y., Wang, W., Liang, S., Qi, J., Huang, Y., Zhang, K., Li, J., Li, Y., Guo, J., Zheng, Y., Li, Z., Wang, Z., Yuan, Z., & Guan, R. (2026). *Benchmarking computational methods for spatial multi-omics integration*. bioRxiv. <https://doi.org/10.64898/2026.12.10.772854>
+Xiao, G. et al. Benchmarking computational methods for spatial multi-omics integration. Preprint at bioRxiv <https://doi.org/10.64898/2026.12.10.772854> (2026).
 
 ## License
 
