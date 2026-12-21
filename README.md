@@ -56,31 +56,11 @@ python -m jupyterlab
 
 ## Expected outputs
 
-The Spatial-OEC tutorial displays the clusters in a two-dimensional projection and on the tissue map, followed by a table of scores. Both notebooks write to `results/p22_mouse_brain_atac/`.
+Both tutorials save results in `results/p22_mouse_brain_atac/`.
 
-| Notebook | Output | Contents |
-| --- | --- | --- |
-| Spatial-OEC | `spatial_oec.csv.gz` | 9,193 barcodes, nine predicted clusters and 128 embedding dimensions |
-| Spatial-OEC | `model_scores.csv` | Scores for the new fit |
-| [Evaluation](Tutorial/tutorial.ipynb) | `evaluation_scores.csv` | Scores for `Data/spatial_oec.csv.gz` by default |
-
-All 11 metrics should report `status=ok`. The example below shows one fit and the bundled predictions. Scores can vary slightly between fits. Arrows indicate the preferred direction.
-
-| Metric | New fit | Bundled | Required input beyond predictions |
-| --- | ---: | ---: | --- |
-| Adjusted Rand index (`ARI`) ↑ | 0.4395 | 0.4392 | Reference labels |
-| Adjusted mutual information (`AMI`) ↑ | 0.5648 | 0.5649 | Reference labels |
-| Normalized mutual information (`NMI`) ↑ | 0.5656 | 0.5656 | Reference labels |
-| Percentage of abnormal spots (`PAS`) ↓ | 0.1272 | 0.1274 | Coordinates |
-| Spatial average silhouette width (`ASW_spatial`) ↑ | 0.4927 | 0.4920 | Coordinates |
-| Connectedness (`connectedness`) ↑ | 0.8168 | 0.8163 | Coordinates |
-| Marker Moran’s I (`MarkerMoran`) ↑ | 0.1618 | 0.1666 | Coordinates and RNA expression |
-| Marker Geary’s C (`MarkerGeary`) ↓ | 0.8365 | 0.8328 | Coordinates and RNA expression |
-| Silhouette score (`Silhouette`) ↑ | 0.0587 | 0.0588 | Embedding |
-| Calinski–Harabasz index (`CH`) ↑ | 218.0707 | 218.0715 | Embedding |
-| Davies–Bouldin index (`DB`) ↓ | 3.6234 | 3.6218 | Embedding |
-
-To rescore the new fit in the evaluation notebook, set `predictions_path = Path("../results/p22_mouse_brain_atac/spatial_oec.csv.gz")` and select **Run All**.
+- `spatial_oec.csv.gz` — Spatial-OEC cluster labels and joint embedding.
+- `model_scores.csv` — Scores for the newly fitted clusters.
+- `evaluation_scores.csv` — Scores for the predictions loaded by the evaluation notebook.
 
 ## Usage on custom datasets
 
