@@ -8,15 +8,7 @@ SpatialMIBench provides a [benchmark evaluation workflow](Tutorial/tutorial.ipyn
 
 ## System requirements
 
-Python 3.10 or later is required. The main dependencies are listed by task.
-
-| Task | Python packages |
-| --- | --- |
-| [Benchmark evaluation](pyproject.toml) | NumPy, pandas, SciPy, scikit-learn ≥ 1.3 |
-| RNA marker analysis | AnnData, Scanpy |
-| Interactive notebooks | JupyterLab, ipykernel |
-| [Spatial-OEC integration](Spatial-OEC/pyproject.toml) | NumPy, pandas, SciPy, scikit-learn, AnnData ≥ 0.10, h5py, Squidpy ≥ 1.6.3 and < 1.9, setuptools < 82 |
-| Spatial-OEC tutorial | SpatialMIBench ≥ 0.3.3 with notebook dependencies, AnnData ≥ 0.11, Matplotlib |
+The benchmark evaluation workflow runs on **Python 3.10+** with NumPy, pandas, SciPy, scikit-learn ≥ 1.3, AnnData and Scanpy. The notebooks use JupyterLab and ipykernel.
 
 ## Installation
 
@@ -54,16 +46,13 @@ cd spatialmibench-tutorials
 
 ## Quick start and demo
 
-The [Spatial-OEC tutorial](Spatial-OEC/Tutorial%20for%20Spatial-OEC.ipynb) integrates RNA and ATAC measurements from 9,193 spots in a P22 mouse brain section. Launch it from the repository root and select **Run All**.
+From the repository root, start JupyterLab and open the [Spatial-OEC tutorial](Spatial-OEC/Tutorial%20for%20Spatial-OEC.ipynb).
 
 ```bash
 python -m jupyterlab 'Spatial-OEC/Tutorial for Spatial-OEC.ipynb'
 ```
 
-1. Align spots by barcode and select 32 RNA principal components and 32 ATAC latent semantic indexing (LSI) components.
-2. Combine each spot’s features with its neighbors’ mean features to form a 128-dimensional embedding.
-3. Fit k-means with nine clusters and seed 0, then visualize the clusters in the embedding and on the tissue.
-4. Evaluate the fitted labels with all 11 metrics and export the results.
+Select **Run All** to fit Spatial-OEC, visualize the clusters and calculate the benchmark scores. To score saved predictions directly, open the [evaluation notebook](Tutorial/tutorial.ipynb) and select **Run All**.
 
 ## Expected outputs
 
