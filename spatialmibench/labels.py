@@ -57,18 +57,42 @@ def _agreement_table(pred, ref, names):
         truth, predicted = ref[valid].astype(str), pred[valid].astype(str)
         scores = {name: float(AGREEMENT[name](truth, predicted)) for name in names}
     values = pd.Series(scores, name="value", dtype=float).rename_axis("metric")
-    return values.to_frame().assign(status=status, n_observations=len(pred), n_annotated=n_annotated)
+    table = values.to_frame().assign(status=status, n_observations=len(pred), n_annotated=n_annotated)
+    table["direction"] = "higher"
+    table["detail"] = table.status.map({
+        "ok": "",
+        "incomplete_prediction": "Missing predicted labels.",
+        "not_applicable": "No reference supplied.",
+        "undefined": "No valid reference labels.",
+    })
+    return table
 
 
-def evaluate_labels(predicted, reference=None, *, missing_reference=()):
-    """Return three raw scores, status and cohort sizes. Series align by observation ID.
+def _score_table(table, detailed):
+    """Keep per-run counts and explanations out of the default CSV."""
+    if detailed:
+        return table
+    scores = table[["value", "direction", "status"]].copy()
+    scores.attrs["n_observations"] = int(table["n_observations"].iat[0])
+    scores.attrs["n_annotated"] = int(table["n_annotated"].iat[0])
+    reasons = table["detail"]
+    scores.attrs["details"] = reasons[reasons.ne("")].to_dict()
+    return scores
+
+
+def evaluate_labels(predicted, reference=None, *, missing_reference=(), detailed=False):
+    """Return agreement scores indexed by metric. Series align by observation ID.
 
     Two ordinary sequences use positional order. Pass two Series to align
     independently ordered inputs. Declare dataset-specific missing annotations
-    such as 'unknown' in missing_reference.
+    such as 'unknown' in missing_reference. Counts are in scores.attrs.
+    Set detailed=True for the original table with count columns.
     """
     pred = _series(predicted)
     if reference is not None and isinstance(predicted, pd.Series) != isinstance(reference, pd.Series):
         raise ValueError("Use two indexed Series or two positional label sequences.")
     ref = _reference_labels(reference, pred.index, missing_reference) if reference is not None else None
-    return _agreement_table(pred, ref, AGREEMENT)
+    table = _agreement_table(pred, ref, AGREEMENT)
+    if detailed:
+        return table.drop(columns=["direction", "detail"])
+    return _score_table(table, detailed=False)

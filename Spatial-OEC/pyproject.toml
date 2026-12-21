@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "spatial-oec"
-version = "0.2.5"
+version = "0.2.6"
 description = "Joint embedding and clustering of spatial multi-omics data"
 readme = "README.md"
 license = "MIT AND BSD-3-Clause"
@@ -14,7 +14,7 @@ requires-python = ">=3.10"
 dependencies = ["setuptools<82", "numpy", "scipy", "pandas", "anndata>=0.10", "h5py", "scikit-learn", "squidpy>=1.6.3,<1.9"]
 
 [project.optional-dependencies]
-tutorial = ["spatialmibench[notebook]>=0.3.3", "anndata>=0.11", "matplotlib"]
+tutorial = ["spatialmibench[notebook]>=0.4.0", "anndata>=0.11", "matplotlib"]
 
 [project.scripts]
 spatial-oec = "spatial_oec.cli:main"

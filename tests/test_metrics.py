@@ -13,8 +13,8 @@ def test_reference_aligns_by_id_and_cluster_names_are_arbitrary():
     assert list(scores.index) == ["ARI", "AMI", "NMI"]
     assert (scores.status == "ok").all()
     np.testing.assert_allclose(scores.value, 1)
-    assert (scores.n_observations == 5).all()
-    assert (scores.n_annotated == 4).all()
+    assert scores.attrs["n_observations"] == 5
+    assert scores.attrs["n_annotated"] == 4
 
 
 @pytest.mark.parametrize("predicted,reference,status", [
@@ -43,7 +43,7 @@ def test_mismatched_ids_or_positional_and_indexed_inputs():
 
 def test_single_missing_reference_token_is_a_label():
     scores = evaluate_labels([0, 0, 1, 1], ["u", "u", "b", "unknown"], missing_reference="unknown")
-    assert scores.n_annotated.eq(3).all()
+    assert scores.attrs["n_annotated"] == 3
     np.testing.assert_allclose(scores.value, 1)
 
 
@@ -119,3 +119,24 @@ def test_markers_require_rna_features():
     with pytest.raises(ValueError, match="nonempty full filtered RNA"):
         evaluate(pd.Series([0, 1], index=ids), coordinates=pd.DataFrame(np.eye(2), index=ids),
                  expression=empty, expression_state="counts", metrics=["MarkerMoran"])
+
+def test_score_export_and_diagnostics():
+    from spatialmibench import evaluate
+
+    labels = pd.Series([0, 0, 1, 1])
+    truth = pd.Series([0, 1, 1, 1])
+    for scorer in (evaluate, evaluate_labels):
+        scores = scorer(labels, reference=truth)
+        assert scores.to_csv().splitlines()[0] == "metric,value,direction,status"
+        assert scores.attrs["n_annotated"] == 4
+        assert scores.attrs["details"].get("ARI") is None
+        assert scorer(labels).attrs["details"]["ARI"] == "No reference supplied."
+        previous = scorer(labels, reference=truth, detailed=True)
+        pd.testing.assert_series_equal(scores.value, previous.value)
+        assert previous.n_observations.eq(4).all()
+    assert scores.attrs["details"] == {}
+    assert evaluate(labels).attrs["details"]["PAS"] == "Requires coordinates."
+    labels.iloc[0] = -1
+    invalid = evaluate(labels)
+    assert list(invalid.columns) == ["value", "direction", "status"]
+    assert set(invalid.attrs["details"]) == set(invalid.index)

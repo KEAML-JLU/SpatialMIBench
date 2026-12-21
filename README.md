@@ -31,7 +31,7 @@ For the [evaluation notebook](Tutorial/tutorial.ipynb) alone, run `python -m pip
 Run these commands from the directory containing both wheels. Adjust the filenames to match your versions.
 
 ```bash
-python -m pip install ./spatialmibench-0.3.3-py3-none-any.whl './spatial_oec-0.2.5-py3-none-any.whl[tutorial]'
+python -m pip install ./spatialmibench-0.4.0-py3-none-any.whl './spatial_oec-0.2.6-py3-none-any.whl[tutorial]'
 python - <<'PYTHON'
 from importlib.metadata import files
 from shutil import copytree
@@ -62,6 +62,8 @@ Both tutorials save results in `results/p22_mouse_brain_atac/`.
 - `model_scores.csv` — Scores for the newly fitted clusters.
 - `evaluation_scores.csv` — Scores for the predictions loaded by the evaluation notebook.
 
+Each score CSV contains `metric`, `value`, `direction` and `status`. The notebooks display four decimal places and export full precision. In Python, `scores.attrs` holds sample counts and diagnostics. Pass `detailed=True` to restore the original column layout.
+
 ## Usage on custom datasets
 
 ### Fit Spatial-OEC
@@ -82,7 +84,7 @@ scores = evaluate(
     reference=labels["reference"],
     metrics=["ARI", "AMI", "NMI"],
 )
-print(scores[["value", "status", "n_annotated"]])
+print(scores)
 ```
 
 For all 11 metrics, update the input and output paths in the [evaluation notebook](Tutorial/tutorial.ipynb).
@@ -90,7 +92,7 @@ For all 11 metrics, update the input and output paths in the [evaluation noteboo
 - **Prediction CSV** — `cell_id`, `predicted` and one numeric column per embedding dimension.
 - **RNA H5AD** — barcodes in `obs_names`, reference labels in `obs["reference"]`, coordinates in `obsm["spatial"]` and full filtered counts in `X`. For log-normalized data, set `expression_state="log1p_normalized"`.
 
-All inputs must contain the same unique IDs. For multiple tissue sections, pass section IDs as `groups` to restrict spatial neighbors to each section. Check `status` and `detail` for missing inputs or undefined scores.
+All inputs must contain the same unique IDs. For multiple tissue sections, pass section IDs as `groups` to restrict spatial neighbors to each section. Use `scores.attrs["details"]` for explanations of missing scores.
 
 ## Data availability
 

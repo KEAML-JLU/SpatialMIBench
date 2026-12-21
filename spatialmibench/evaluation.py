@@ -2,7 +2,7 @@
 import numpy as np
 import pandas as pd
 
-from .labels import AGREEMENT, _agreement_table, _incomplete, _reference_labels, _series
+from .labels import AGREEMENT, _agreement_table, _incomplete, _reference_labels, _score_table, _series
 from .markers import marker_scores
 from .partitions import GEOMETRY, SPATIAL, partition_scores
 
@@ -12,8 +12,12 @@ _LOWER = {"PAS", "MarkerGeary", "DB"}
 
 
 def evaluate(predicted, *, reference=None, embedding=None, coordinates=None, groups=None,
-             expression=None, expression_state=None, missing_reference=(), metrics=None):
+             expression=None, expression_state=None, missing_reference=(), metrics=None, detailed=False):
     """Evaluate an indexed prediction Series and return one row per requested score.
+
+    The metric index and value, direction and status columns form the CSV.
+    Counts and explanations are in scores.attrs under n_observations,
+    n_annotated and details. Use detailed=True for the original columns.
 
     reference is a Series of any reference labels. embedding and coordinates are
     indexed DataFrames. coordinates has two physical columns (x, y). groups is
@@ -52,13 +56,14 @@ def evaluate(predicted, *, reference=None, embedding=None, coordinates=None, gro
     table["n_observations"] = len(ids)
     table["n_annotated"] = int(ref.notna().sum()) if ref is not None else 0
     if _incomplete(pred).any():
-        return table.assign(status="incomplete_prediction", detail="Missing predicted labels.")
+        table["status"] = "incomplete_prediction"
+        table["detail"] = "Missing predicted labels."
+        return _score_table(table, detailed)
 
     selected = [name for name in names if name in AGREEMENT]
     if selected:
-        table.loc[selected, ["value", "status"]] = _agreement_table(pred, ref, selected)[["value", "status"]]
-        if reference is None or not table.n_annotated.iloc[0]:
-            table.loc[selected, "detail"] = "No reference supplied." if reference is None else "No valid reference labels."
+        columns = ["value", "status", "detail"]
+        table.loc[selected, columns] = _agreement_table(pred, ref, selected)[columns]
 
     def record(name, value, reason):
         if value is not None and np.isfinite(value):
@@ -88,4 +93,4 @@ def evaluate(predicted, *, reference=None, embedding=None, coordinates=None, gro
                                                        expression_state=expression_state)
             for name in selected:
                 record(name, values[name], diagnostics[name]["undefined_reason"])
-    return table
+    return _score_table(table, detailed)

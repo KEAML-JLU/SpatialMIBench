@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "spatialmibench"
-version = "0.3.3"
+version = "0.4.0"
 description = "Raw metrics for spatial multi-omics partitions and embeddings"
 readme = "README.md"
 license = "MIT AND CC-BY-4.0"
