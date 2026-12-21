@@ -2,11 +2,9 @@
 
 ## Overview
 
-[SpatialMIBench](https://doi.org/10.64898/2026.12.10.772854) benchmarks 15 spatial multi-omics integration methods across 39 tissue sections from 23 datasets. The study assesses integration quality, gains over individual modalities, robustness, scalability and usability.
+SpatialMIBench provides a [benchmark evaluation workflow](Tutorial/tutorial.ipynb) for comparing clustering results across spatial multi-omics integration methods.
 
-The [benchmark evaluation workflow](Tutorial/tutorial.ipynb) uses 11 metrics to assess agreement with reference annotations, spatial organization, marker gene autocorrelation and cluster separation in the embedding. It accepts [predictions from any integration method](#evaluate-predictions).
-
-The [Spatial-OEC tutorial](#quick-start-and-demo) demonstrates the complete workflow, from RNA and ATAC integration to clustering and evaluation.
+[Spatial-OEC](Spatial-OEC/README.md) is a standalone method for spatial multi-omics integration and clustering.
 
 ## System requirements
 
