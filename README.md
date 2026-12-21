@@ -46,13 +46,13 @@ cd spatialmibench-tutorials
 
 ## Quick start and demo
 
-From the repository root, start JupyterLab and open the [Spatial-OEC tutorial](Spatial-OEC/Tutorial%20for%20Spatial-OEC.ipynb).
+From the repository root, launch JupyterLab.
 
 ```bash
-python -m jupyterlab 'Spatial-OEC/Tutorial for Spatial-OEC.ipynb'
+python -m jupyterlab
 ```
 
-Select **Run All** to fit Spatial-OEC, visualize the clusters and calculate the benchmark scores. To score saved predictions directly, open the [evaluation notebook](Tutorial/tutorial.ipynb) and select **Run All**.
+[Spatial-OEC tutorial](Spatial-OEC/Tutorial%20for%20Spatial-OEC.ipynb) · [Benchmark evaluation tutorial](Tutorial/tutorial.ipynb)
 
 ## Expected outputs
 
