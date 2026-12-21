@@ -1,33 +1,20 @@
 # Spatial-OEC
 
-Spatial-OEC integrates paired spatial modalities into a joint embedding and optionally predicts clusters with k-means. It combines a spot’s modality representations with features from its spatial neighbors. The [Spatial-OEC tutorial](Tutorial%20for%20Spatial-OEC.ipynb) integrates paired RNA expression and chromatin accessibility from the P22 mouse brain section, maps its clusters and calculates all 11 benchmark scores. The inputs are bundled in [Data](../Data/README.md).
+Spatial-OEC combines modality features with spatial neighborhood information to produce a joint embedding. Optionally, it fits k-means to assign cluster labels.
 
 ## Installation
 
-Use Python 3.10 or later. To install the model and its command-line interface from the repository root, run
+From the repository root, install the command-line interface with Python 3.10 or later.
 
 ```bash
 python -m pip install ./Spatial-OEC
 ```
 
-To run the tutorial from the repository root, install the evaluation package alongside the model and its tutorial dependencies.
+For the [P22 mouse brain tutorial](Tutorial%20for%20Spatial-OEC.ipynb), follow the [full installation guide](../README.md#installation).
 
-```bash
-python -m pip install . './Spatial-OEC[tutorial]'
-python -m jupyterlab 'Spatial-OEC/Tutorial for Spatial-OEC.ipynb'
-```
+## Input requirements
 
-If you received wheel files, install the CLI with `python -m pip install ./spatial_oec-0.2.5-py3-none-any.whl`. To run the tutorial, place both wheel files together and run the following command in that directory, substituting the filenames from your release.
-
-```bash
-python -m pip install ./spatialmibench-0.3.3-py3-none-any.whl './spatial_oec-0.2.5-py3-none-any.whl[tutorial]'
-```
-
-The installed tutorial and this guide are in `share/spatialmibench/Spatial-OEC/`. The evaluation wheel supplies the parent directory’s [guide to copying and launching the notebooks](../README.md#starting-from-wheels) and the [evaluation notebook](../Tutorial/tutorial.ipynb).
-
-## Prepare paired inputs
-
-Supply one AnnData file per modality. Spatial-OEC aligns observations to the order of the first modality by ID.
+Supply one AnnData file per modality. Spatial-OEC aligns observations by ID and preserves the order of the first file.
 
 | AnnData field | What to provide |
 | --- | --- |
@@ -36,18 +23,20 @@ Supply one AnnData file per modality. Spatial-OEC aligns observations to the ord
 | `obsm["X_pca"]` | A dense, low-dimensional representation for each modality |
 | `obs["section_id"]` | For multiple sections, a shared section ID per spot so each graph stays within one tissue section |
 
-Use `--representation` or `--spatial-key` to change a shared key. If modality representations have different keys, such as RNA `X_pca` and ATAC `X_lsi`, pass a `representation_keys` mapping to `run_spatial_oec` in Python. Use `--sample-key` to select a section column with a custom name.
+Set shared keys with `--representation`, `--spatial-key` and `--sample-key`. For modality-specific representations, pass `representation_keys` to `run_spatial_oec` in Python.
 
 ## Run the CLI
 
-Run this command from the repository root to fit the dataset used in the tutorial. All paths are relative to that directory. Both tutorial files expose the model input under the shared CLI key `X_pca`. In the ATAC file it is an alias of the LSI embedding used by the Python tutorial.
+Run the example from the repository root. In the [ATAC file](../Data/README.md), `X_pca` is an alias for `X_lsi`.
 
 ```bash
 spatial-oec --modality RNA=Data/rna.h5ad --modality ATAC=Data/atac.h5ad \
   --representation X_pca --n-clusters 9 --out results/p22_mouse_brain_atac/cli
 ```
 
-Choose the cluster count for your study, or omit `--n-clusters` to export the embedding alone. By default the model uses up to 32 components per modality and one spatial neighborhood layer. In Python, `run_spatial_oec` accepts a dictionary of modality names and AnnData objects and returns a result with `.embedding`, `.adata.obs_names` and, when requested, `.labels`. To cluster a saved embedding directly, use `spatial_oec.evaluation.cluster_embedding(embedding, n_clusters=k)`.
+The defaults use up to 32 components per modality and one neighborhood layer. Omit `--n-clusters` for the embedding alone.
+
+In Python, `run_spatial_oec` takes a dictionary of AnnData objects keyed by modality. Read the embedding from `result.embedding`, IDs from `result.adata.obs_names` and fitted labels from `result.labels`. To cluster a saved embedding, use `spatial_oec.evaluation.cluster_embedding(embedding, n_clusters=k)`.
 
 ## Outputs and evaluation
 
@@ -57,9 +46,7 @@ Choose the cluster count for your study, or omit `--n-clusters` to export the em
 | `clusters.csv` | Predicted labels with columns `cell_id` and `spatial_oec_cluster`, when clustering is requested |
 | `metadata.json` | Representation keys, graph settings, embedding shape and clustering parameters |
 
-Use a separate output directory for each result you want to keep. A successful rerun in the same directory replaces the model artifacts and clears obsolete optional outputs.
-
-To evaluate the CLI output, build the same barcode-indexed prediction table used by the model tutorial. The rows of `clusters.csv` and the embedding are written in the same first-modality order.
+Use a new output directory to preserve earlier results. When clustering is enabled, the label and embedding files share the same row order. Combine them for evaluation from the repository root.
 
 ```python
 from pathlib import Path
