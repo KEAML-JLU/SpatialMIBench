@@ -6,6 +6,8 @@ SpatialMIBench provides a [benchmark evaluation workflow](Tutorial/tutorial.ipyn
 
 To address the computational challenges of integrating large-scale spatial multi-omics data, we developed Spatial Omics-wise Embedding Concatenation ([Spatial-OEC](Spatial-OEC/README.md)), a lightweight and highly reproducible method for constructing spatially aware integrated representations.
 
+### Benchmarked methods
+
 <details>
 <summary>Spatial multi-omics integration methods (15)</summary>
 
