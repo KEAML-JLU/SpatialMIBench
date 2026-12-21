@@ -4,13 +4,18 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "spatialmibench"
-version = "0.4.0"
+dynamic = ["version"]
 description = "Raw metrics for spatial multi-omics partitions and embeddings"
 readme = "README.md"
 license = "MIT AND CC-BY-4.0"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
 dependencies = ["numpy", "pandas", "scipy", "scikit-learn>=1.3"]
+
+[project.urls]
+Repository = "https://github.com/KEAML-JLU/SpatialMIBench"
+Issues = "https://github.com/KEAML-JLU/SpatialMIBench/issues"
+Paper = "https://doi.org/10.64898/2026.12.10.772854"
 
 [project.optional-dependencies]
 notebook = ["jupyterlab", "ipykernel", "anndata", "scanpy"]
@@ -24,3 +29,6 @@ include = ["spatialmibench*"]
 "share/spatialmibench" = ["README.md", "LICENSE"]
 "share/spatialmibench/Tutorial" = ["Tutorial/tutorial.ipynb"]
 "share/spatialmibench/Data" = ["Data/README.md", "Data/rna.h5ad", "Data/atac.h5ad", "Data/spatial_oec.csv.gz"]
+
+[tool.setuptools.dynamic]
+version = {attr = "spatialmibench.__version__"}

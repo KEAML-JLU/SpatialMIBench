@@ -44,7 +44,7 @@ The benchmark evaluation workflow runs on **Python 3.10+** with NumPy, pandas, S
 
 ## Installation
 
-Run the following commands on Linux or macOS. For a ZIP download, start with `python -m venv .venv` in the extracted directory.
+Clone the repository or [download the ZIP](https://github.com/KEAML-JLU/SpatialMIBench/archive/refs/heads/main.zip). For a ZIP download, start with `python -m venv .venv` in the extracted directory.
 
 ```bash
 git clone https://github.com/KEAML-JLU/SpatialMIBench.git
@@ -57,13 +57,17 @@ python -m pip install . './Spatial-OEC[tutorial]'
 
 For the [evaluation notebook](Tutorial/tutorial.ipynb) alone, run `python -m pip install '.[notebook]'`. For label comparisons, run `python -m pip install .`.
 
+**Typical install time**
+
+Installing both packages from source takes about 2 minutes with dependencies in place. Allow additional time for dependency downloads and installation in a new environment.
+
 <details>
 <summary>Install from wheels</summary>
 
-Run these commands from the directory containing both wheels. Adjust the filenames to match your versions.
+Sign in to GitHub and download the **wheels** artifact from a successful [build](https://github.com/KEAML-JLU/SpatialMIBench/actions/workflows/tests.yml). Extract the archive, activate a virtual environment and run these commands in the directory containing both wheels.
 
 ```bash
-python -m pip install ./spatialmibench-0.4.0-py3-none-any.whl './spatial_oec-0.2.6-py3-none-any.whl[tutorial]'
+python -m pip install ./*.whl 'spatial-oec[tutorial]'
 python - <<'PYTHON'
 from importlib.metadata import files
 from shutil import copytree
@@ -78,13 +82,17 @@ cd spatialmibench-tutorials
 
 ## Quick start and demo
 
-From the repository root, launch JupyterLab.
+Launch JupyterLab from the repository root or the extracted tutorial directory.
 
 ```bash
 python -m jupyterlab
 ```
 
 [Spatial-OEC tutorial](Spatial-OEC/Tutorial%20for%20Spatial-OEC.ipynb) · [Benchmark evaluation tutorial](Tutorial/tutorial.ipynb)
+
+**Expected run time for demo**
+
+On a CPU, allow about 6 minutes for Spatial-OEC and 1–2 minutes for benchmark evaluation with the bundled P22 mouse brain RNA and ATAC data.
 
 ## Expected outputs
 
@@ -136,7 +144,7 @@ Export cluster labels and any embedding in the [evaluation format](#evaluate-pre
 
 ## Citation and contact
 
-If you use SpatialMIBench or Spatial-OEC, please cite the following preprint.
+If you use SpatialMIBench or Spatial-OEC, please cite the following preprint. [Citation metadata](https://github.com/KEAML-JLU/SpatialMIBench/blob/main/CITATION.cff)
 
 Xiao, G. et al. Benchmarking computational methods for spatial multi-omics integration. Preprint at bioRxiv <https://doi.org/10.64898/2026.12.10.772854> (2026).
 

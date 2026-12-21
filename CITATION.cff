@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+message: "If you use SpatialMIBench or Spatial-OEC, please cite the preprint below."
+title: SpatialMIBench
+type: software
+authors:
+  - name: SpatialMIBench contributors
+repository-code: https://github.com/KEAML-JLU/SpatialMIBench
+license: MIT
+preferred-citation:
+  type: article
+  title: Benchmarking computational methods for spatial multi-omics integration
+  journal: bioRxiv
+  status: preprint
+  year: 2026
+  doi: 10.64898/2026.12.10.772854
+  authors:
+    - family-names: Xiao
+      given-names: Gangyi
+    - family-names: Wang
+      given-names: Chuyao
+    - family-names: Liu
+      given-names: Yonghao
+    - family-names: Wang
+      given-names: Wendi
+    - family-names: Liang
+      given-names: Shuo
+    - family-names: Qi
+      given-names: Ji
+    - family-names: Huang
+      given-names: Yongrui
+    - family-names: Zhang
+      given-names: Kai
+    - family-names: Li
+      given-names: Jieming
+    - family-names: Li
+      given-names: Yuexin
+    - family-names: Guo
+      given-names: Jingbo
+    - family-names: Zheng
+      given-names: Yuhan
+    - family-names: Li
+      given-names: Zhi
+    - family-names: Wang
+      given-names: Zhikang
+    - family-names: Yuan
+      given-names: Zhiyuan
+    - family-names: Guan
+      given-names: Renchu
