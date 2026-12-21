@@ -6,6 +6,36 @@ SpatialMIBench provides a [benchmark evaluation workflow](Tutorial/tutorial.ipyn
 
 To address the computational challenges of integrating large-scale spatial multi-omics data, we developed Spatial Omics-wise Embedding Concatenation ([Spatial-OEC](Spatial-OEC/README.md)), a lightweight and highly reproducible method for constructing spatially aware integrated representations.
 
+<details>
+<summary>Spatial multi-omics integration methods (15)</summary>
+
+- **spaMultiVAE**: 《[Dependency-aware deep generative models for multitasking analysis of spatial omics data](https://doi.org/10.1038/s41592-024-02257-y)》
+- **SpatialGlue**: 《[Deciphering spatial domains from spatial multi-omics with SpatialGlue](https://doi.org/10.1038/s41592-024-02316-4)》
+- **SSGATE**: 《[Multi-omics integration for both single-cell and spatially resolved data based on dual-path graph attention auto-encoder](https://doi.org/10.1093/bib/bbae450)》
+- **COSMOS**: 《[Cooperative integration of spatially resolved multi-omics data with COSMOS](https://doi.org/10.1038/s41467-024-55204-y)》
+- **MISO**: 《[Resolving tissue complexity by multimodal spatial omics modeling with MISO](https://doi.org/10.1038/s41592-024-02574-2)》
+- **PRAGA**: 《[PRAGA: Prototype-aware Graph Adaptive Aggregation for Spatial Multi-modal Omics Analysis](https://doi.org/10.1609/aaai.v39i1.32010)》
+- **SMOPCA**: 《[SMOPCA: spatially aware dimension reduction integrating multi-omics improves the efficiency of spatial domain detection](https://doi.org/10.1186/s13059-025-03576-9)》
+- **soFusion**: 《[soFusion: facilitating tissue structure identification via spatial multi-omics data fusion](https://doi.org/10.1093/bib/bbaf513)》
+- **SpaBalance**: 《[SpaBalance: Balanced Learning for Efficient Spatial Multi-Omics Decoding](https://doi.org/10.1002/advs.202512973)》
+- **MultiGATE**: 《[MultiGATE: integrative analysis and regulatory inference in spatial multi-omics data via graph representation learning](https://doi.org/10.1038/s41467-025-63418-x)》
+- **SpaFusion**: 《[SpaFusion: A multi-level fusion model for clustering spatial multi-omics data](https://doi.org/10.1016/j.inffus.2025.103372)》
+- **SpaMICS**: 《[Identifying spatial domains from spatial multi-omics data using consistent and specific deep subspace learning](https://doi.org/10.1016/j.inffus.2025.103428)》
+- **SpatialCOC**: 《[SpatialCOC: an integrative framework for spatial continuous mapping and cross-omics correction in spatial multi-omics data](https://doi.org/10.1038/s41467-026-71882-2)》
+- **PRESENT**: 《[Cross-modality representation and multi-sample integration of spatially resolved omics data](https://doi.org/10.1093/bib/bbag214)》
+- **SpaMV**: 《[Interpretable spatial multi-omics data integration and dimensionality reduction with SpaMV](https://doi.org/10.1038/s41467-026-74718-1)》
+
+</details>
+
+<details>
+<summary>Single-modality reference methods (3)</summary>
+
+- **GraphST**: 《[Spatially informed clustering, integration, and deconvolution of spatial transcriptomics with GraphST](https://doi.org/10.1038/s41467-023-36796-3)》
+- **STAGATE**: 《[Deciphering spatial domains from spatially resolved transcriptomics with an adaptive graph attention auto-encoder](https://doi.org/10.1038/s41467-022-29439-6)》
+- **SEDR**: 《[Unsupervised spatially embedded deep representation of spatial transcriptomics](https://doi.org/10.1186/s13073-024-01283-x)》
+
+</details>
+
 ## System requirements
 
 The benchmark evaluation workflow runs on **Python 3.10+** with NumPy, pandas, SciPy, scikit-learn ≥ 1.3, AnnData and Scanpy. The notebooks use JupyterLab and ipykernel.
