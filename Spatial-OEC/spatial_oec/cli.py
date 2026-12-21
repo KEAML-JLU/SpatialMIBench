@@ -1,4 +1,4 @@
-"""Integrate paired AnnData embeddings and optionally predict spatial clusters."""
+"""Integrate modality embeddings from AnnData files and optionally cluster observations."""
 import argparse
 import json
 from pathlib import Path

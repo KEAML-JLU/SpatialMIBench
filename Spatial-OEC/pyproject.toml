@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "spatial-oec"
 version = "0.2.5"
-description = "Joint embedding and clustering of paired spatial modalities"
+description = "Joint embedding and clustering of spatial multi-omics data"
 readme = "README.md"
 license = "MIT AND BSD-3-Clause"
 license-files = ["LICENSE", "spatial_oec/licenses/CellCharter.txt"]

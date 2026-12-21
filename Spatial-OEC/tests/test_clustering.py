@@ -16,7 +16,7 @@ from spatial_oec.evaluation import cluster_embedding
 
 
 class ClusteringTests(unittest.TestCase):
-    def test_precomputed_embedding_matches_main_analysis_settings(self):
+    def test_precomputed_embedding_matches_sklearn_kmeans(self):
         embedding = np.random.default_rng(10).normal(size=(50, 4)).astype(np.float32)
         for seed in (0, 4):
             with self.subTest(seed=seed):

@@ -25,9 +25,9 @@ def read_shared(path, *, representation="X_pca", spatial_key="spatial"):
 
 
 def align_modalities(modalities, *, spatial_key="spatial", sample_key=None):
-    """Align paired modalities to the observation order of the first modality."""
+    """Align modalities to the observation order of the first modality."""
     if len(modalities) < 2:
-        raise ValueError("Spatial-OEC requires at least two paired modalities")
+        raise ValueError("Spatial-OEC requires at least two modalities")
     first = next(iter(modalities.values()))
     names = first.obs_names
     if len(names) < 2 or not names.is_unique or names.hasnans or any(not str(name).strip() for name in names):
@@ -36,7 +36,7 @@ def align_modalities(modalities, *, spatial_key="spatial", sample_key=None):
     reference_coords = None
     for name, data in modalities.items():
         if not data.obs_names.is_unique or len(data) != len(names):
-            raise ValueError(f"{name}: duplicate or missing paired cells")
+            raise ValueError(f"{name}: duplicate IDs or mismatched observation counts")
         order = data.obs_names.get_indexer(names)
         if np.any(order < 0):
             raise ValueError(f"{name}: cell sets differ")
