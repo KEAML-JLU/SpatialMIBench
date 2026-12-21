@@ -2,7 +2,7 @@
 
 ## Overview
 
-SpatialMIBench provides a [benchmark evaluation workflow](Tutorial/tutorial.ipynb) for comparing clustering results across spatial multi-omics integration methods.
+In SpatialMIBench, we benchmarked 15 spatial multi-omics integration methods across 39 tissue sections from 23 datasets spanning 12 technologies. We assessed [integration quality](Tutorial/tutorial.ipynb), integration gain over single-modality methods, robustness, scalability and usability.
 
 To address the computational challenges of integrating large-scale spatial multi-omics data, we developed Spatial Omics-wise Embedding Concatenation ([Spatial-OEC](Spatial-OEC/README.md)), a lightweight and highly reproducible method for constructing spatially aware integrated representations.
 
