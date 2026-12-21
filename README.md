@@ -4,23 +4,21 @@
 
 [SpatialMIBench](https://doi.org/10.64898/2026.12.10.772854) benchmarks 15 spatial multi-omics integration methods across 39 tissue sections from 23 datasets. The study assesses integration quality, gains over individual modalities, robustness, scalability and usability.
 
-Use **Spatial-OEC** to [integrate modalities and cluster spots](#quick-start-and-demo), or **spatialmibench** to [evaluate clusters from any method](#evaluate-predictions).
+The [benchmark evaluation workflow](Tutorial/tutorial.ipynb) uses 11 metrics to assess agreement with reference annotations, spatial organization, marker gene autocorrelation and cluster separation in the embedding. It accepts [predictions from any integration method](#evaluate-predictions).
 
-## Repository structure
-
-| Path | Contents |
-| --- | --- |
-| [Spatial-OEC/](Spatial-OEC/README.md) | Integration model, command-line interface and [end-to-end tutorial](Spatial-OEC/Tutorial%20for%20Spatial-OEC.ipynb) |
-| [spatialmibench/](spatialmibench/) | Python implementation of the 11 clustering metrics |
-| [Tutorial/tutorial.ipynb](Tutorial/tutorial.ipynb) | Evaluation of saved predictions, independent of model fitting |
-| [Data/](Data/README.md) | P22 mouse brain RNA and ATAC measurements and example predictions |
-| [tests/](tests/) and [Spatial-OEC/tests/](Spatial-OEC/tests/) | Evaluation and model tests |
+The [Spatial-OEC tutorial](#quick-start-and-demo) demonstrates the complete workflow, from RNA and ATAC integration to clustering and evaluation.
 
 ## System requirements
 
-Both packages require **Python 3.10+** and pip. The demo runs on CPU and includes 66 MiB of data. See the [evaluation](pyproject.toml) and [model](Spatial-OEC/pyproject.toml) dependencies for version constraints.
+Python 3.10 or later is required. The main dependencies are listed by task.
 
-Tested on Debian 12 with Python 3.10, NumPy 1.26.4, pandas 2.1.4, SciPy 1.11.4, scikit-learn 1.7.2, AnnData 0.11.4, Scanpy 1.11.2 and Squidpy 1.6.5.
+| Task | Python packages |
+| --- | --- |
+| [Benchmark evaluation](pyproject.toml) | NumPy, pandas, SciPy, scikit-learn ≥ 1.3 |
+| RNA marker analysis | AnnData, Scanpy |
+| Interactive notebooks | JupyterLab, ipykernel |
+| [Spatial-OEC integration](Spatial-OEC/pyproject.toml) | NumPy, pandas, SciPy, scikit-learn, AnnData ≥ 0.10, h5py, Squidpy ≥ 1.6.3 and < 1.9, setuptools < 82 |
+| Spatial-OEC tutorial | SpatialMIBench ≥ 0.3.3 with notebook dependencies, AnnData ≥ 0.11, Matplotlib |
 
 ## Installation
 
@@ -56,16 +54,6 @@ cd spatialmibench-tutorials
 
 </details>
 
-<details>
-<summary>Run the tests from source</summary>
-
-```bash
-python -m pip install '.[test,markers]' ./Spatial-OEC
-python -m pytest
-```
-
-</details>
-
 ## Quick start and demo
 
 The [Spatial-OEC tutorial](Spatial-OEC/Tutorial%20for%20Spatial-OEC.ipynb) integrates RNA and ATAC measurements from 9,193 spots in a P22 mouse brain section. Launch it from the repository root and select **Run All**.
@@ -81,7 +69,7 @@ python -m jupyterlab 'Spatial-OEC/Tutorial for Spatial-OEC.ipynb'
 
 ## Expected outputs
 
-The demo displays two plots and a score table. One run took about six minutes on two CPU threads and used 1.7 GiB of peak kernel memory. Both notebooks write to `results/p22_mouse_brain_atac/`.
+The Spatial-OEC tutorial displays the clusters in a two-dimensional projection and on the tissue map, followed by a table of scores. Both notebooks write to `results/p22_mouse_brain_atac/`.
 
 | Notebook | Output | Contents |
 | --- | --- | --- |
