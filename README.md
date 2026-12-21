@@ -40,7 +40,9 @@ To address the computational challenges of integrating large-scale spatial multi
 
 ## System requirements
 
-The benchmark evaluation workflow runs on **Python 3.10+** with NumPy, pandas, SciPy, scikit-learn ≥ 1.3, AnnData and Scanpy. The notebooks use JupyterLab and ipykernel.
+**Benchmark evaluation.** Run the evaluation workflow for all methods in the same Python 3.10+ environment with NumPy, pandas, SciPy, scikit-learn ≥ 1.3, AnnData and Scanpy. The notebooks also require JupyterLab and ipykernel.
+
+**Method training.** Train each method in the environment recommended by its developers. Follow the official installation instructions for that method.
 
 ## Installation
 
@@ -141,7 +143,9 @@ The [P22 mouse brain data](Data/README.md) include all tutorial inputs. The [ben
 
 ## Third-party methods
 
-The [SpatialGlue tutorial](Tutorial/spatialglue.ipynb) includes installation instructions for PyTorch and SpatialGlue. For other methods, export cluster labels and any embedding in the [evaluation format](#evaluate-predictions). Compare methods on the same observations using identical coordinates and reference annotations.
+Export cluster labels and embeddings from each training environment in the [evaluation format](#evaluate-predictions). Load the files in the [evaluation notebook](Tutorial/tutorial.ipynb) using the common evaluation environment. Use the same observations, coordinates and reference annotations across methods.
+
+The [SpatialGlue tutorial](Tutorial/spatialglue.ipynb) runs training and evaluation in one environment and includes instructions for installing PyTorch and SpatialGlue alongside the evaluation dependencies.
 
 ## Citation and contact
 
