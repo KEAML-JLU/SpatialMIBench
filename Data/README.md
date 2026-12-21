@@ -1,6 +1,6 @@
 # P22 mouse brain data
 
-The [Spatial-OEC tutorial](../Spatial-OEC/Tutorial%20for%20Spatial-OEC.ipynb) uses RNA and ATAC measurements from 9,193 spots in a postnatal day 22 mouse brain section. Both H5AD files store barcodes in `obs_names` and tissue coordinates in `obsm["spatial"]`.
+The [Spatial-OEC](../Spatial-OEC/Tutorial%20for%20Spatial-OEC.ipynb) and [SpatialGlue](../Tutorial/spatialglue.ipynb) tutorials use RNA and ATAC measurements from 9,193 spots in a postnatal day 22 mouse brain section. Both H5AD files store barcodes in `obs_names` and tissue coordinates in `obsm["spatial"]`.
 
 | File | Contents |
 | --- | --- |

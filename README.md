@@ -88,18 +88,19 @@ Launch JupyterLab from the repository root or the extracted tutorial directory.
 python -m jupyterlab
 ```
 
-[Spatial-OEC tutorial](Spatial-OEC/Tutorial%20for%20Spatial-OEC.ipynb) · [Benchmark evaluation tutorial](Tutorial/tutorial.ipynb)
+[Spatial-OEC tutorial](Spatial-OEC/Tutorial%20for%20Spatial-OEC.ipynb) · [SpatialGlue tutorial](Tutorial/spatialglue.ipynb) · [Benchmark evaluation tutorial](Tutorial/tutorial.ipynb)
 
 **Expected run time for demo**
 
-On a CPU, allow about 6 minutes for Spatial-OEC and 1–2 minutes for benchmark evaluation with the bundled P22 mouse brain RNA and ATAC data.
+On a CPU, allow about 6 minutes for Spatial-OEC, 16 minutes for SpatialGlue and 1–2 minutes for benchmark evaluation with the bundled P22 mouse brain RNA and ATAC data.
 
 ## Expected outputs
 
-Both tutorials save results in `results/p22_mouse_brain_atac/`.
+The tutorials save results in `results/p22_mouse_brain_atac/`.
 
 - `spatial_oec.csv.gz` — Spatial-OEC cluster labels and joint embedding.
-- `model_scores.csv` — Scores for the newly fitted clusters.
+- `model_scores.csv` — Scores for the Spatial-OEC clusters.
+- `spatialglue.csv.gz` and `spatialglue_scores.csv` — SpatialGlue predictions, joint embedding and scores.
 - `evaluation_scores.csv` — Scores for the predictions loaded by the evaluation notebook.
 
 Each score CSV contains `metric`, `value`, `direction` and `status`. The notebooks display four decimal places and export full precision. In Python, `scores.attrs` holds sample counts and diagnostics. Pass `detailed=True` to restore the original column layout.
@@ -140,7 +141,7 @@ The [P22 mouse brain data](Data/README.md) include all tutorial inputs. The [ben
 
 ## Third-party methods
 
-Export cluster labels and any embedding in the [evaluation format](#evaluate-predictions). Compare methods on the same observations using identical coordinates and reference annotations.
+The [SpatialGlue tutorial](Tutorial/spatialglue.ipynb) includes installation instructions for PyTorch and SpatialGlue. For other methods, export cluster labels and any embedding in the [evaluation format](#evaluate-predictions). Compare methods on the same observations using identical coordinates and reference annotations.
 
 ## Citation and contact
 

@@ -27,7 +27,7 @@ include = ["spatialmibench*"]
 
 [tool.setuptools.data-files]
 "share/spatialmibench" = ["README.md", "LICENSE"]
-"share/spatialmibench/Tutorial" = ["Tutorial/tutorial.ipynb"]
+"share/spatialmibench/Tutorial" = ["Tutorial/tutorial.ipynb", "Tutorial/spatialglue.ipynb"]
 "share/spatialmibench/Data" = ["Data/README.md", "Data/rna.h5ad", "Data/atac.h5ad", "Data/spatial_oec.csv.gz"]
 
 [tool.setuptools.dynamic]
