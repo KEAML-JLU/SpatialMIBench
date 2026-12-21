@@ -42,7 +42,7 @@ To address the computational challenges of integrating large-scale spatial multi
 
 **Benchmark evaluation.** Run the evaluation workflow for all methods in the same Python 3.10+ environment with NumPy, pandas, SciPy, scikit-learn ≥ 1.3, AnnData and Scanpy. The notebooks also require JupyterLab and ipykernel.
 
-**Method training.** Train each method in the environment recommended by its developers. Follow the official installation instructions for that method.
+**Method training.** Train each method in the environment recommended by its developers. Follow the official installation instructions for that method. The SpatialGlue tutorial requires an NVIDIA GPU and a CUDA-enabled build of PyTorch.
 
 ## Installation
 
@@ -94,7 +94,7 @@ python -m jupyterlab
 
 **Expected run time for demo**
 
-On a CPU, allow about 6 minutes for Spatial-OEC, 16 minutes for SpatialGlue and 1–2 minutes for benchmark evaluation with the bundled P22 mouse brain RNA and ATAC data.
+With the bundled P22 mouse brain data, allow about 6 minutes for Spatial-OEC and 1–2 minutes for benchmark evaluation on a CPU. The full SpatialGlue tutorial takes about 6–7 minutes with an NVIDIA GeForce RTX 3090, including graph construction and evaluation.
 
 ## Expected outputs
 
@@ -145,7 +145,7 @@ The [P22 mouse brain data](Data/README.md) include all tutorial inputs. The [ben
 
 Export cluster labels and embeddings from each training environment in the [evaluation format](#evaluate-predictions). Load the files in the [evaluation notebook](Tutorial/tutorial.ipynb) using the common evaluation environment. Use the same observations, coordinates and reference annotations across methods.
 
-The [SpatialGlue tutorial](Tutorial/spatialglue.ipynb) runs training and evaluation in one environment and includes instructions for installing PyTorch and SpatialGlue alongside the evaluation dependencies.
+The [SpatialGlue tutorial](Tutorial/spatialglue.ipynb) shows how to run GPU training and benchmark evaluation in a single environment.
 
 ## Citation and contact
 
