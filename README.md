@@ -2,9 +2,9 @@
 
 ## Overview
 
-[SpatialMIBench](https://doi.org/10.64898/2026.12.10.772854) compares 15 integration methods across 39 tissue sections from 23 paired spatial multi-omics datasets. The study examines clustering quality, the benefit of combining modalities, robustness to data quality, scalability and usability.
+[SpatialMIBench](https://doi.org/10.64898/2026.12.10.772854) compares 15 integration methods across 39 tissue sections from 23 spatial multi-omics datasets. The study examines clustering quality, the benefit of combining modalities, robustness to data quality, scalability and usability.
 
-This repository provides **Spatial-OEC** for integrating paired measurements and **SpatialMIBench** for evaluating spatial clusters. The two packages share observation IDs, so you can [fit and score Spatial-OEC](#quick-start-and-demo) or [evaluate predictions from another method](#usage-on-custom-datasets).
+This repository provides **Spatial-OEC** for integrating spatial multi-omics data and **SpatialMIBench** for evaluating spatial clusters. The two packages share observation IDs, so you can [fit and score Spatial-OEC](#quick-start-and-demo) or [evaluate predictions from another method](#usage-on-custom-datasets).
 
 ## Repository structure
 
@@ -13,7 +13,7 @@ This repository provides **Spatial-OEC** for integrating paired measurements and
 | [Spatial-OEC/](Spatial-OEC/README.md) | Integration model, command-line interface and [end-to-end tutorial](Spatial-OEC/Tutorial%20for%20Spatial-OEC.ipynb) |
 | [spatialmibench/](spatialmibench/) | Python implementation of the 11 clustering metrics |
 | [Tutorial/tutorial.ipynb](Tutorial/tutorial.ipynb) | Evaluation of saved predictions, independent of model fitting |
-| [Data/](Data/README.md) | Paired P22 mouse brain measurements and example predictions |
+| [Data/](Data/README.md) | P22 mouse brain RNA and ATAC measurements and example predictions |
 | [tests/](tests/) and [Spatial-OEC/tests/](Spatial-OEC/tests/) | Evaluation and model tests |
 
 ## System requirements
@@ -69,7 +69,7 @@ python -m pytest
 
 ## Quick start and demo
 
-**Fit Spatial-OEC and evaluate its clusters on one P22 mouse brain section.** The [model tutorial](Spatial-OEC/Tutorial%20for%20Spatial-OEC.ipynb) starts with paired RNA and ATAC measurements from 9,193 spots. All inputs are included.
+**Fit Spatial-OEC and evaluate its clusters on one P22 mouse brain section.** The [model tutorial](Spatial-OEC/Tutorial%20for%20Spatial-OEC.ipynb) starts with RNA and ATAC measurements from 9,193 spots. All inputs are included.
 
 From the repository root, launch the notebook and choose **Run All** with the Python kernel from the installation above.
 
@@ -114,7 +114,7 @@ To score the new predictions again, open the evaluation notebook, set `predictio
 
 ### Fit Spatial-OEC
 
-Prepare one AnnData file per modality with matching, unique `obs_names`, matching physical coordinates in `obsm["spatial"]` and dense modality representations. In the model tutorial, replace the input paths, set `representation_keys` to the keys in your files and choose `n_clusters` for your tissue. Set a new `output_dir` for each analysis. See the [input and CLI guide](Spatial-OEC/README.md#prepare-paired-inputs) for multi-section data and other options.
+Prepare one AnnData file per modality with matching, unique `obs_names`, matching physical coordinates in `obsm["spatial"]` and dense modality representations. In the model tutorial, replace the input paths, set `representation_keys` to the keys in your files and choose `n_clusters` for your tissue. Set a new `output_dir` for each analysis. See the [input and CLI guide](Spatial-OEC/README.md) for multi-section data and other options.
 
 ### Evaluate predictions
 
@@ -153,11 +153,11 @@ Omit `metrics` to request all 11 scores. Inspect `status` and `detail` for unava
 
 ## Data availability
 
-The [demo data](Data/README.md) include the filtered RNA and ATAC matrices, modality representations, atlas-aligned annotations and a saved Spatial-OEC result. The original study is available through [GEO GSE205055](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE205055). The processed inputs come from the [COSMOS data release](https://doi.org/10.5281/zenodo.13932144). See the [benchmark paper](https://doi.org/10.64898/2026.12.10.772854) for the other datasets and their sources.
+The [Data directory](Data/) contains the P22 mouse brain RNA and ATAC matrices, their low-dimensional representations, reference annotations and Spatial-OEC predictions. Both tutorials run directly on these files. See the [benchmark paper](https://doi.org/10.64898/2026.12.10.772854) for the full dataset list and access information.
 
 ## Third-party methods
 
-Run external methods such as [SpatialGlue](https://github.com/JinmiaoChenLab/SpatialGlue), [SpaMV](https://github.com/ericcombiolab/SpaMV) or [COSMOS](https://github.com/Lin-Xu-lab/COSMOS) in their own environments using the authors' installation and training instructions. Export one cluster label per barcode and the embedding if available. Use the [same evaluation inputs](#evaluate-predictions) across methods to compare their partitions on the same spots.
+To evaluate another method with SpatialMIBench, export its cluster labels and, if available, its embedding. Follow the [input format](#evaluate-predictions) and use the same observation IDs, coordinates and reference annotations across methods.
 
 ## Citation and contact
 
