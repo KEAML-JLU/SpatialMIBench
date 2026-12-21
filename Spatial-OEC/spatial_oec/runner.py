@@ -43,6 +43,9 @@ class SpatialOECResult:
 
     @property
     def labels(self):
+        """Return fitted cluster labels, or None for an embedding-only run."""
+        if self.model is None:
+            return None
         return np.asarray(self.adata.obs["spatial_oec_cluster"].astype(str))
 
     def save(self, directory):
@@ -50,24 +53,38 @@ class SpatialOECResult:
         directory = Path(directory)
         directory.mkdir(parents=True, exist_ok=True)
         metadata_file = directory / "metadata.json"
-        obsolete = {"clusters.csv", "post_pca.npz", "spatial_connectivities.npz", "failure.json"}
+        previous = {}
         if metadata_file.is_file():
             try:
                 previous = json.loads(metadata_file.read_text(encoding="utf-8"))
             except ValueError:
-                previous = {}
-            if (isinstance(previous, dict) and previous.get("method") == "Spatial-OEC"
-                    and isinstance(previous.get("modalities"), list)):
-                obsolete.update(f"embedding_modality_{name}.npy" for name in previous["modalities"]
-                                if isinstance(name, str) and name.replace("_", "").isalnum())
+                pass
+        obsolete = set()
+        if (isinstance(previous, dict) and previous.get("method") == "Spatial-OEC"
+                and isinstance(previous.get("modalities"), list)):
+            obsolete.update({"metadata.json", "runtime.json", "metrics.json", "failure.json",
+                             "embedding_multimodal_concat.npy", "embedding_cellcharter.npy"})
+            for field, filename in (("clustering", "clusters.csv"), ("post_pca", "post_pca.npz"),
+                                    ("graph", "spatial_connectivities.npz")):
+                if previous.get(field, {}).get("enabled"):
+                    obsolete.add(filename)
+            obsolete.update(f"embedding_modality_{name}.npy" for name in previous["modalities"]
+                            if isinstance(name, str) and name.replace("_", "").isalnum())
         with TemporaryDirectory(dir=directory) as temporary:
             staging = Path(temporary)
             self._write_artifacts(staging)
-            for artifact in staging.iterdir():
+            artifacts = list(staging.iterdir())
+            for artifact in artifacts:
+                target = directory / artifact.name
+                if target.is_dir() or (artifact.name not in obsolete and (target.exists() or target.is_symlink())):
+                    raise FileExistsError(f"Cannot replace {target}. Choose a new output directory.")
+            for artifact in artifacts:
                 artifact.replace(directory / artifact.name)
                 obsolete.discard(artifact.name)
             for name in obsolete:
-                (directory / name).unlink(missing_ok=True)
+                path = directory / name
+                if path.is_file() or path.is_symlink():
+                    path.unlink()
 
     def _write_artifacts(self, directory):
         for name, value in self.modality_embeddings.items():

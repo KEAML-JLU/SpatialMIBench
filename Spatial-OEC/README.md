@@ -36,7 +36,7 @@ spatial-oec --modality RNA=Data/rna.h5ad --modality ATAC=Data/atac.h5ad \
 
 The defaults use up to 32 components per modality and one neighborhood layer. Omit `--n-clusters` for the embedding alone.
 
-In Python, `run_spatial_oec` takes a dictionary of AnnData objects keyed by modality. Read the embedding from `result.embedding`, IDs from `result.adata.obs_names` and fitted labels from `result.labels`. To cluster a saved embedding, use `spatial_oec.evaluation.cluster_embedding(embedding, n_clusters=k)`.
+In Python, `run_spatial_oec` takes a dictionary of AnnData objects keyed by modality. Read the embedding from `result.embedding`, IDs from `result.adata.obs_names` and fitted labels from `result.labels`. Without clustering, `result.labels` is `None`. To cluster a saved embedding, use `spatial_oec.evaluation.cluster_embedding(embedding, n_clusters=k)`.
 
 ## Outputs and evaluation
 
@@ -46,7 +46,7 @@ In Python, `run_spatial_oec` takes a dictionary of AnnData objects keyed by moda
 | `clusters.csv` | Predicted labels with columns `cell_id` and `spatial_oec_cluster`, when clustering is requested |
 | `metadata.json` | Representation keys, graph settings, embedding shape and clustering parameters |
 
-Use a new output directory to preserve earlier results. When clustering is enabled, the label and embedding files share the same row order. Combine them for evaluation from the repository root.
+Use a separate output directory for each run. Reusing a Spatial-OEC directory replaces its previous outputs. When clustering is enabled, the label and embedding files share the same row order. Combine them for evaluation from the repository root.
 
 ```python
 from pathlib import Path
@@ -55,7 +55,7 @@ import numpy as np
 import pandas as pd
 
 run = Path("results/p22_mouse_brain_atac/cli")
-labels = pd.read_csv(run / "clusters.csv", dtype=str).set_index("cell_id")
+labels = pd.read_csv(run / "clusters.csv", dtype=str, keep_default_na=False).set_index("cell_id", verify_integrity=True)
 embedding = pd.DataFrame(np.load(run / "embedding_cellcharter.npy"), index=labels.index)
 embedding.columns = [f"dim_{i + 1}" for i in range(embedding.shape[1])]
 predictions = embedding.assign(predicted=labels["spatial_oec_cluster"])

@@ -105,7 +105,7 @@ The tutorials save results in `results/p22_mouse_brain_atac/`.
 - `spatialglue.csv.gz` and `spatialglue_scores.csv` — SpatialGlue predictions, joint embedding and scores.
 - `evaluation_scores.csv` — Scores for the predictions loaded by the evaluation notebook.
 
-Each score CSV contains `metric`, `value`, `direction` and `status`. The notebooks display four decimal places and export full precision. In Python, `scores.attrs` holds sample counts and diagnostics. Pass `detailed=True` to restore the original column layout.
+Each score CSV contains `metric`, `value`, `direction` and `status`. The notebooks round scores for display and export full precision. In Python, `scores.attrs` holds sample counts and diagnostics. Pass `detailed=True` to include counts and diagnostics in the table.
 
 ## Usage on custom datasets
 
@@ -121,7 +121,7 @@ For a label-only comparison, use one row per spot or cell in `labels.csv`.
 import pandas as pd
 from spatialmibench import evaluate
 
-labels = pd.read_csv("labels.csv", dtype=str).set_index("cell_id", verify_integrity=True)
+labels = pd.read_csv("labels.csv", dtype=str, keep_default_na=False).set_index("cell_id", verify_integrity=True)
 scores = evaluate(
     labels["predicted"],
     reference=labels["reference"],
@@ -130,7 +130,7 @@ scores = evaluate(
 print(scores)
 ```
 
-For all 11 metrics, update the input and output paths in the [evaluation notebook](Tutorial/tutorial.ipynb).
+Leave missing reference labels blank. For all 11 metrics, update the input and output paths in the [evaluation notebook](Tutorial/tutorial.ipynb).
 
 - **Prediction CSV** — `cell_id`, `predicted` and one numeric column per embedding dimension.
 - **RNA H5AD** — barcodes in `obs_names`, reference labels in `obs["reference"]`, coordinates in `obsm["spatial"]` and full filtered counts in `X`. For log-normalized data, set `expression_state="log1p_normalized"`.

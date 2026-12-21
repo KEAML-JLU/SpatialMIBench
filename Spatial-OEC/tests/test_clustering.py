@@ -52,6 +52,7 @@ class ClusteringTests(unittest.TestCase):
             self.assertEqual(result.model.n_features_in_, saved.shape[1])
 
             embedding_only = run_spatial_oec(modalities, **settings)
+            self.assertIsNone(embedding_only.labels)
             embedding_only.runtime["invalid_value"] = object()
             with self.assertRaises(TypeError):
                 embedding_only.save(directory)
@@ -64,6 +65,23 @@ class ClusteringTests(unittest.TestCase):
             self.assertFalse(clusters_path.exists())
 
             destination = Path(directory)
+            unrelated = destination / "other"
+            unrelated.mkdir()
+            existing = unrelated / "clusters.csv"
+            existing.write_text("keep")
+            embedding_only.save(unrelated)
+            self.assertEqual(existing.read_text(), "keep")
+            with self.assertRaises(FileExistsError):
+                result.save(unrelated)
+            self.assertEqual(existing.read_text(), "keep")
+            conflict = destination / "conflict"
+            conflict.mkdir()
+            (conflict / "clusters.csv").write_text("keep")
+            with self.assertRaises(FileExistsError):
+                result.save(conflict)
+            self.assertEqual((conflict / "clusters.csv").read_text(), "keep")
+            self.assertFalse((conflict / "metadata.json").exists())
+
             (destination / "failure.json").write_text("{}")
             (destination / "notes.txt").write_text("keep")
             other = run_spatial_oec({"RNA": modalities["RNA"], "ADT": modalities["Protein"]}, n_layers=0)

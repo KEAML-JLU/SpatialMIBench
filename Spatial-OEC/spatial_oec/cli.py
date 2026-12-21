@@ -1,6 +1,5 @@
 """Integrate modality embeddings from AnnData files and optionally cluster observations."""
 import argparse
-import json
 from pathlib import Path
 from time import perf_counter
 
@@ -28,29 +27,23 @@ def main():
     parser.add_argument("--out", required=True, type=Path)
     args = parser.parse_args()
     output_dir = args.project_dir / args.out
-    output_dir.mkdir(parents=True, exist_ok=True)
     start = perf_counter()
-    try:
-        modalities = {}
-        for item in args.modality:
-            name, path = item.split("=", 1)
-            if name in modalities:
-                raise ValueError(f"Duplicate modality {name}")
-            modalities[name] = read_shared(args.project_dir / path, representation=args.representation, spatial_key=args.spatial_key)
-        loading_sec = perf_counter() - start
-        result = run_spatial_oec(modalities, n_clusters=args.n_clusters,
-            representation_keys={m: args.representation for m in modalities},
-            dimensions={m: args.dimension for m in modalities}, sample_key=args.sample_key,
-            spatial_key=args.spatial_key, n_layers=args.n_layers,
-            seed=args.seed, device=args.device, spatial_weight=args.spatial_weight,
-            post_pca_dim=args.post_pca_dim)
-        result.runtime["loading_sec"] = loading_sec
-        result.runtime["total_with_loading_sec"] = perf_counter() - start
-        result.save(output_dir)
-    except Exception as exc:
-        (output_dir / "failure.json").write_text(json.dumps({"status": "error", "error_type": type(exc).__name__,
-            "message": str(exc), "elapsed_sec": perf_counter() - start}, indent=2), encoding="utf-8")
-        raise
+    modalities = {}
+    for item in args.modality:
+        name, path = item.split("=", 1)
+        if name in modalities:
+            raise ValueError(f"Duplicate modality {name}")
+        modalities[name] = read_shared(args.project_dir / path, representation=args.representation, spatial_key=args.spatial_key)
+    loading_sec = perf_counter() - start
+    result = run_spatial_oec(modalities, n_clusters=args.n_clusters,
+        representation_keys={m: args.representation for m in modalities},
+        dimensions=args.dimension, sample_key=args.sample_key,
+        spatial_key=args.spatial_key, n_layers=args.n_layers,
+        seed=args.seed, device=args.device, spatial_weight=args.spatial_weight,
+        post_pca_dim=args.post_pca_dim)
+    result.runtime["loading_sec"] = loading_sec
+    result.runtime["total_with_loading_sec"] = perf_counter() - start
+    result.save(output_dir)
 
 
 if __name__ == "__main__":

@@ -28,13 +28,19 @@ jobs:
         run: python -m pip wheel --no-deps --wheel-dir dist . ./Spatial-OEC
       - name: Install the wheels and test dependencies
         run: |
-          python -m pip install ./dist/*.whl 'spatialmibench[test,markers]'
+          python -m pip install ./dist/*.whl 'spatialmibench[test]' 'spatial-oec[tutorial]' nbclient nbformat
           python -m pip check
       - name: Test installed packages
         working-directory: ${{ runner.temp }}
         run: |
           spatial-oec --help
           python -m pytest -q "$GITHUB_WORKSPACE/tests" "$GITHUB_WORKSPACE/Spatial-OEC/tests"
+      - name: Verify packaged tutorials and run the CPU demos
+        working-directory: ${{ runner.temp }}
+        env:
+          OMP_NUM_THREADS: "2"
+          OPENBLAS_NUM_THREADS: "2"
+        run: python "$GITHUB_WORKSPACE/tests/check_tutorials.py"
       - uses: actions/upload-artifact@v4
         with:
           name: wheels
